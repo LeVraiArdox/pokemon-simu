@@ -4,7 +4,7 @@ public class PokemonPlante extends Pokemon {
     }
 
     @Override
-    public void attack(Pokemon cible) {
+    public void attaquer(Pokemon cible) {
         if (!this.isDead()) {
             int damage = this.getAtk();
             // Si la cible est de type Eau, infliger le double de dégâts, et si c'est de type Feu ou Plante, infliger la moitié des dégâts

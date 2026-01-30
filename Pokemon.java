@@ -14,7 +14,7 @@ public class Pokemon {
         return this.hp <= 0;
     }
 
-    public void attack(Pokemon cible) {
+    public void attaquer(Pokemon cible) {
         // Verifier si le Pokémon attaquant est vivant, puis infliger des dégâts égaux à son attaque au Pokémon cible
         if (!this.isDead()) {
             cible.hp -= this.atk;
@@ -35,7 +35,7 @@ public class Pokemon {
     public String toString() {
         return this.nom + " (HP: " + this.hp + ", ATK: " + this.atk + ")";
     }
-    
+
     public int getAtk() {
         return atk;
     }

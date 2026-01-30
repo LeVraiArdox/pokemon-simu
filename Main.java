@@ -15,13 +15,13 @@ public class Main {
 
         // Simuler quelques attaques
         System.err.println("Pikachu attaque Salameche");
-        pikachu.attack(charmander);
+        pikachu.attaquer(charmander);
         System.err.println("Salameche attaque Carapuce");
-        charmander.attack(squirtle);
+        charmander.attaquer(squirtle);
         System.err.println("Carapuce attaque Bulbizarre");
-        squirtle.attack(bulbasaur);
+        squirtle.attaquer(bulbasaur);
         System.err.println("Bulbizarre attaque Pikachu");
-        bulbasaur.attack(pikachu);
+        bulbasaur.attaquer(pikachu);
 
         System.out.println("\nAprès l'attaque:");
         System.out.println(pikachu);

@@ -4,7 +4,7 @@ public class PokemonEau extends Pokemon {
     }
 
     @Override
-    public void attack(Pokemon cible) {
+    public void attaquer(Pokemon cible) {
         if (!this.isDead()) {
             int damage = this.getAtk();
             if (cible instanceof PokemonFeu) {
