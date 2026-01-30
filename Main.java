@@ -1,32 +1,42 @@
 public class Main {
     public static void main(String[] args) {
 
-        // Création de quelques Pokémon pour tester
-        Pokemon pikachu = new Pokemon("Pikachu", 100, 20);
-        PokemonFeu charmander = new PokemonFeu("Salameche", 80, 25);
-        PokemonEau squirtle = new PokemonEau("Carapuce", 90, 15);
-        PokemonPlante bulbasaur = new PokemonPlante("Bulbizarre", 85, 18);
+        PokemonFeu salameche = new PokemonFeu("Salameche", 100, 20);
+        PokemonEau carapuce = new PokemonEau("Carapuce", 100, 15);
+        PokemonPlante bulbizarre = new PokemonPlante("Bulbizarre", 100, 18);
 
-        System.out.println("Avant l'attaque:");
-        System.out.println(pikachu);
-        System.out.println(charmander);
-        System.out.println(squirtle);
-        System.out.println(bulbasaur);
+        // Salameche vs Carapuce
+        System.out.println("SALAMECHE VS CARAPUCE");
 
-        // Simuler quelques attaques
-        System.err.println("Pikachu attaque Salameche");
-        pikachu.attaquer(charmander);
-        System.err.println("Salameche attaque Carapuce");
-        charmander.attaquer(squirtle);
-        System.err.println("Carapuce attaque Bulbizarre");
-        squirtle.attaquer(bulbasaur);
-        System.err.println("Bulbizarre attaque Pikachu");
-        bulbasaur.attaquer(pikachu);
+        // Salameche puis Carapuce attaquent alternativement jusqu'à ce que l'un des deux soit mort
+        while (!salameche.isDead() && !carapuce.isDead()) {
+            
+            System.out.println("\n-> " + salameche.getClass().getSimpleName() + " attaque !");
+            salameche.attaquer(carapuce); 
+            System.out.println("Résultat : " + carapuce);
 
-        System.out.println("\nAprès l'attaque:");
-        System.out.println(pikachu);
-        System.out.println(charmander);
-        System.out.println(squirtle);
-        System.out.println(bulbasaur);
+            if (carapuce.isDead()) {
+                break; 
+            }
+
+            System.out.println("\n-> " + carapuce.getClass().getSimpleName() + " attaque !");
+            carapuce.attaquer(salameche);
+            System.out.println("Résultat : " + salameche);
+        }
+
+        System.out.println("\nFIN DU COMBAT");
+        if (salameche.isDead() && carapuce.isDead()) {
+            System.out.println("Double KO !");
+        } else if (salameche.isDead()) {
+            System.out.println("Le vainqueur est " + carapuce.toString());
+        } else {
+            System.out.println("Le vainqueur est " + salameche.toString());
+        }
+        
+        // test rapide sur le type plante
+        System.out.println("\nTest rapide Plante vs Eau");
+        System.out.println("Avant : " + carapuce);
+        bulbizarre.attaquer(carapuce); // Car x2
+        System.out.println("Après : " + carapuce);
     }
 }
